@@ -1,0 +1,15 @@
+{
+  "title": "AdPulse Platform Operations",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "panels": [
+    {"type": "stat", "title": "Events Generated", "gridPos": {"h": 8, "w": 6, "x": 0, "y": 0}, "targets": [{"expr": "sum(increase(adpulse_events_generated_total[5m]))"}]},
+    {"type": "stat", "title": "Events Processed", "gridPos": {"h": 8, "w": 6, "x": 6, "y": 0}, "targets": [{"expr": "sum(increase(adpulse_events_processed_total[5m]))"}]},
+    {"type": "stat", "title": "Failed Events", "gridPos": {"h": 8, "w": 6, "x": 12, "y": 0}, "targets": [{"expr": "sum(increase(adpulse_failed_events_total[5m]))"}]},
+    {"type": "stat", "title": "Predictions", "gridPos": {"h": 8, "w": 6, "x": 18, "y": 0}, "targets": [{"expr": "sum(increase(adpulse_ml_predictions_total[5m]))"}]},
+    {"type": "timeseries", "title": "API Latency", "gridPos": {"h": 9, "w": 12, "x": 0, "y": 8}, "targets": [{"expr": "histogram_quantile(0.95, sum(rate(adpulse_api_latency_seconds_bucket[5m])) by (le))"}]},
+    {"type": "timeseries", "title": "Processing Latency", "gridPos": {"h": 9, "w": 12, "x": 12, "y": 8}, "targets": [{"expr": "histogram_quantile(0.95, sum(rate(adpulse_processing_latency_seconds_bucket[5m])) by (le))"}]},
+    {"type": "timeseries", "title": "Data Freshness", "gridPos": {"h": 8, "w": 24, "x": 0, "y": 17}, "targets": [{"expr": "adpulse_data_freshness_seconds"}]}
+  ]
+}

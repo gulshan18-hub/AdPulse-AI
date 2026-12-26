@@ -1,0 +1,34 @@
+groups:
+  - name: adpulse-pipeline
+    rules:
+      - alert: AdPulseAPIUnavailable
+        expr: up{job="adpulse-api"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "AdPulse API is unavailable"
+
+      - alert: AdPulseDeadLetterSpike
+        expr: increase(adpulse_failed_events_total[5m]) > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Dead-letter event volume increased"
+
+      - alert: AdPulseProcessingLatencyHigh
+        expr: histogram_quantile(0.95, sum(rate(adpulse_processing_latency_seconds_bucket[5m])) by (le)) > 30
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Processing latency exceeded 30 seconds"
+
+      - alert: AdPulseDataStale
+        expr: adpulse_data_freshness_seconds > 300
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Advertising data has not been fresh for five minutes"

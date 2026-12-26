@@ -1,0 +1,1 @@
+"""Advertising event generation package."""

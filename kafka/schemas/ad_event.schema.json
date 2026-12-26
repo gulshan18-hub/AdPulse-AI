@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adpulse.local/schemas/ad-event.json",
+  "title": "Advertising Event",
+  "type": "object",
+  "required": ["event_id", "campaign_id", "advertiser_id", "user_id", "event_type", "timestamp", "platform", "device", "country", "ad_id", "cost", "revenue"],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "campaign_id": { "type": "string", "pattern": "^campaign-[0-9]+$" },
+    "advertiser_id": { "type": "string", "pattern": "^advertiser-[0-9]+$" },
+    "user_id": { "type": "string", "pattern": "^synthetic-user-[0-9]+$" },
+    "event_type": { "enum": ["impression", "click", "conversion"] },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "platform": { "enum": ["web", "mobile_app", "connected_tv"] },
+    "device": { "enum": ["desktop", "mobile", "tablet", "smart_tv"] },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "ad_id": { "type": "string", "pattern": "^ad-[0-9]+$" },
+    "cost": { "type": "number", "minimum": 0 },
+    "revenue": { "type": "number", "minimum": 0 }
+  },
+  "additionalProperties": false
+}
